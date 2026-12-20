@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DükkanPlus — Hesap ve Veri Silme Talebi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-10 px-4 sm:px-6">
+  <main class="max-w-2xl mx-auto space-y-6">
+    <!-- Üst Marka Başlığı -->
+    <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-slate-950 flex items-center justify-center font-black text-lg">
+          D+
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight">DükkanPlus</h1>
+          <p class="text-xs text-emerald-400 font-semibold">Hesap ve Kişisel Veri Silme Politikası</p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        <strong>DükkanPlus</strong> uygulamasındaki işletme veya personel hesabınızı ve hesabınızla ilişkili tüm verilerinizi kalıcı olarak sildirmek için aşağıdaki adımları takip edebilirsiniz.
+      </p>
+    </div>
+
+    <!-- 1. Hesap Silme Adımları -->
+    <section class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">1. Hesabınızı Silmek İçin Uygulamanız Gereken Adımlar</h2>
+      <ol class="space-y-3 text-sm text-slate-700 list-decimal list-inside leading-relaxed">
+        <li>
+          Aşağıdaki <strong>Hesap Silme Talebi Formu</strong>nu doldurun veya kayıtlı e-posta adresinizden
+          <a href="mailto:destek@dukkanplus.com?subject=D%C3%BCkkanPlus%20Hesap%20Silme%20Talebi" class="text-emerald-700 font-bold underline">destek@dukkanplus.com</a>
+          adresine <em>"DükkanPlus Hesap Silme Talebi"</em> konu başlığıyla e-posta gönderin.
+        </li>
+        <li>
+          E-postanızda uygulamaya kayıtlı <strong>e-posta adresinizi</strong> ve <strong>işletme adınızı</strong> belirtin.
+        </li>
+        <li>
+          Güvenliğiniz için hesap sahipliği doğrulaması yapıldıktan sonra silme işleminiz en geç <strong>7 iş günü</strong> içinde tamamlanır ve tarafınıza onay e-postası gönderilir.
+        </li>
+      </ol>
+
+      <!-- Hızlı Talep Formu (E-posta İstemcisini Hazır Metinle Açar) -->
+      <form onsubmit="sendDeletionEmail(event)" class="pt-3 border-t border-slate-100 space-y-3">
+        <p class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Hızlı Hesap Silme Talebi Oluştur</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="reqEmail" type="email" required placeholder="Kayıtlı E-Posta Adresiniz" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
+          <input id="reqShop" type="text" required placeholder="İşletme / Dükkan Adınız" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm transition active:scale-[0.99]">
+          Hesap Silme Talebi Gönder
+        </button>
+        <p id="formFeedback" class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          E-posta uygulamanız hazır talep metniyle açıldı. Eğer açılmadıysa doğrudan <strong>destek@dukkanplus.com</strong> adresine yazabilirsiniz.
+        </p>
+      </form>
+    </section>
+
+    <!-- 2. Silinen ve Saklanan Veri Türleri -->
+    <section class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">2. Silinen Veriler ve Saklama Süreleri</h2>
+
+      <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-2">
+        <h3 class="text-sm font-extrabold text-rose-900">Kalıcı Olarak Silinen Veriler</h3>
+        <ul class="text-xs sm:text-sm text-rose-950/90 space-y-1.5 list-disc list-inside leading-relaxed">
+          <li>İşletme hesabı profil bilgileri (işletme adı, yetkili adı, e-posta, telefon, şifre, logo, IBAN ve sosyal medya bağlantıları)</li>
+          <li>Çalışan / personel hesapları ve yetki tanımları</li>
+          <li>Kayıtlı müşteri rehberi, randevu geçmişi, veresiye borç kayıtları, hizmet listesi</li>
+          <li>Gelir-gider kasa hareketleri ve işlem geçmişi (log kayıtları)</li>
+        </ul>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+        <h3 class="text-sm font-extrabold text-slate-900">Saklanan Veriler ve Ek Saklama Süresi</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Hesap silme talebiniz onaylandığında yukarıdaki tüm veriler bulut veritabanımızdan (Firebase Firestore) <strong>kalıcı olarak silinir ve ek bir saklama süresi uygulanmaz.</strong> Yalnızca yasal yükümlülükler (6698 sayılı KVKK ve ilgili mevzuat) gereği zorunlu olan destek yazışmaları en fazla <strong>30 gün</strong> içinde sistemlerimizden temizlenir.
+        </p>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 pt-2">
+      © 2026 DükkanPlus • İletişim: <a href="mailto:destek@dukkanplus.com" class="underline hover:text-slate-600">destek@dukkanplus.com</a>
+    </footer>
+  </main>
+
+  <script>
+    function sendDeletionEmail(e) {
+      e.preventDefault();
+      const email = document.getElementById('reqEmail').value.trim();
+      const shop = document.getElementById('reqShop').value.trim();
+      const subject = encodeURIComponent('DükkanPlus Hesap Silme Talebi');
+      const body = encodeURIComponent(
+        'Merhaba DükkanPlus Destek Ekibi,\n\n' +
+        'Aşağıdaki bilgilere ait DükkanPlus hesabımın ve ilişkili tüm verilerimin kalıcı olarak silinmesini talep ediyorum:\n\n' +
+        '• Kayıtlı E-Posta: ' + email + '\n' +
+        '• İşletme Adı: ' + shop + '\n\n' +
+        'Teşekkürler.'
+      );
+      window.location.href = 'mailto:destek@dukkanplus.com?subject=' + subject + '&body=' + body;
+      document.getElementById('formFeedback').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
